@@ -1,0 +1,44 @@
+# A project translates into one executable or library.
+project:
+  device: ""
+
+  add-path:
+    - ./lib/inc
+
+  groups:
+    - group: Source Files
+      files:
+        - file: ./app_main.c
+
+    - group: lib
+      files:
+        # - file: ./lib/src/sd_card.c
+        - file: ./lib/src/sdmmc_ll.c
+        - file: ./lib/src/mci_stm32h750.c
+
+  # List components to use for your application.
+  # A software component is a re-usable unit that may be configurable.
+  components:
+    - component: ARM::CMSIS:CORE
+    - component: Device:CubeMX
+    - component: CMSIS:OS Tick:SysTick
+    - component: CMSIS:RTOS2:Keil RTX5&Library
+    - component: CMSIS Driver:MCI:Custom
+    - component: CMSIS-Compiler:CORE
+    - component: CMSIS-Compiler:File Interface:MDK-MW File System
+    - component: File System&MDK:CORE
+    - component: File System&MDK:Drive:Memory Card
+    - component: CMSIS-Compiler:STDERR:Custom
+    - component: CMSIS-Compiler:STDIN:Custom
+    - component: CMSIS-Compiler:STDOUT:Custom
+
+  # List executable file formats to be generated.
+  output:
+    type:
+      - elf
+      - hex
+      - map
+  packs:
+    - pack: ARM::CMSIS-RTX
+    - pack: ARM::CMSIS-Compiler
+    - pack: Keil::MDK-Middleware
